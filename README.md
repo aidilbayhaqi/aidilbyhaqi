@@ -1,53 +1,33 @@
-# Muhammad Aidil Bayhaqi — Portfolio
+# Portofolio Aidil Bayhaqi — v3 "Orbit"
 
-A handcrafted editorial portfolio built with React, Vite, and Tailwind CSS. The site positions Aidil as a fullstack developer and system builder with a background spanning hands-on IT support, mobile applications, ERP workflows, AI-assisted products, and interface design.
-
-## What is highlighted
-
-- A personal story from field troubleshooting to product engineering.
-- Three main case studies: **DashAI**, **YoruService**, and **Groo**.
-- A proof section with work impact, career progression, and current focus.
-- A GitHub-audited work archive with curated product projects and a complete repository index, grouped as **Fullstack Dev**, **Website**, **UI/UX Design**, and **Design**.
-- Work experience, education, organization experience, technical capabilities, soft skills, certificates, and direct contact actions.
-- A downloadable CV at `/public/aidil-bayhaqi-cv.pdf`.
-
-## Visual direction
-
-The interface uses an editorial dark canvas, cream typography, restrained purple and lime accents, asymmetrical project windows, subtle grain, and mixed card proportions. It intentionally avoids repetitive glassmorphism, generic AI gradients, and over-polished marketing copy.
-
-## Run locally
+Multipage (Beranda, Tentang, Portofolio, Kontak) dengan React + Vite dan scene 3D three.js.
 
 ```bash
 npm install
-npm run dev
-```
-
-## Production build
-
-```bash
-npm run build
+npm run dev       # http://localhost:5173  (/, /about/, /portfolio/, /contact/)
+npm run build     # hasil di dist/
 npm run preview
 ```
 
-## Main editable files
+## Struktur
+- `index.html`, `about/index.html`, `portfolio/index.html`, `contact/index.html` — empat halaman (Vite multi-page).
+- `src/pages/` — isi tiap halaman.
+- `src/three/space.js` — planet, cincin, satelit, bintang; kamera bergerak mengikuti scroll. Preset: `home`, `header`, `about`, `horizon`.
+- `src/three/constellation.js` — konstelasi skill 3D di halaman Tentang (bisa diseret).
+- `src/components/DesignLab.jsx` + `src/designs.js` — diagram system design interaktif (LPPM, Groo, QLabs).
 
-- `src/data/portfolioData.js` — projects, services, skills, experience, education, organizations, social links, and certificates.
-- `src/sections/hero.jsx` — opening story and selected-work preview.
-- `src/sections/proof.jsx` — impact and career journey.
-- `src/sections/about.jsx` — background, experience, education, organizations, and skills.
-- `src/sections/project.jsx` — portfolio filters, live/source actions, GitHub archive, cards, and detail modal.
-- `src/sections/caseStudy.jsx` — DashAI, YoruService, and Groo case studies.
-- `src/App.css` — complete responsive visual system.
+## Mengubah konten
+- `src/content.js` — teks halaman, biodata, perjalanan karier, kontak, sosial media.
+- `src/data.js` — studi kasus, klien, pengalaman, skill, sertifikat.
+- `src/projects.js` — semua proyek (kartu 6 per halaman), gambar di `public/img/work/` (960×640), dan arsip GitHub.
+- `src/designs.js` — node, alur, dan langkah diagram. Tetap di level konsep: jangan tulis nama tabel, endpoint, kredensial, nama server, atau vendor.
 
-## Social links
+Semua teks dua bahasa: `{ id: '...', en: '...' }`.
 
-LinkedIn and GitHub are active. Instagram and TikTok entries are already prepared in `src/data/portfolioData.js`, but remain hidden until their verified profile URLs are added.
+## Aksesibilitas dan performa
+- three.js dimuat terpisah setelah teks tampil, render berhenti saat tab tidak aktif atau canvas di luar layar.
+- `prefers-reduced-motion`: animasi dan rotasi otomatis dimatikan, scene hanya digambar ulang saat scroll.
+- Jika WebGL tidak tersedia, halaman tetap utuh tanpa latar 3D; konstelasi punya versi teks.
 
-
-## GitHub portfolio audit
-
-The Work section was expanded after reviewing Aidil’s public GitHub repositories. Stronger product and client projects are shown as device-framed portfolio cards, while every repository found during the audit remains accessible through the collapsible repository archive. Generated project visuals are editorial reconstructions based on repository source and available deployed-product structure, not literal screenshots.
-
-## Latest website showcase update
-
-The Website filter now includes Arunika Property, Rumah Impian Architecture, Properti ID, Mohamad Sinal, Nexus ERP, CloudTop, Dark Cart, and selected website work from the older portfolio. Attendance, Filament Blog, and the ecommerce ERD card were removed.
+## Deploy
+Vercel: import repo, framework Vite (otomatis). `vercel.json` sudah mengatur URL bersih dan cache aset.
